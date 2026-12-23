@@ -1,6 +1,6 @@
-# Contributing to scantron
+# Contributing to pagewarden
 
-Thanks for helping. The most useful contributions are new check modules, new entries in the tracker list, and real pages where scantron got something wrong.
+Thanks for helping. The most useful contributions are new check modules, new entries in the tracker list, and real pages where pagewarden got something wrong.
 
 ## Setup
 

@@ -1,5 +1,5 @@
 node_modules/
 dist/
-scantron-report/
+pagewarden-report/
 *.log
 .env

@@ -1,11 +1,11 @@
 {
-  "name": "scantron",
+  "name": "pagewarden",
   "version": "0.1.0",
   "description": "Scan a web page for privacy, compliance, accessibility and AI-security problems, with evidence for every finding.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "scantron": "dist/cli.js"
+    "pagewarden": "dist/cli.js"
   },
   "files": [
     "dist"

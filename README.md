@@ -1,22 +1,22 @@
-# scantron
+# pagewarden
 
-Point scantron at a web page and it tells you what that page does before a visitor agrees to anything: which ad and analytics trackers load, which cookies they set, and whether the privacy policy is easy to find. Every finding comes with the network request, cookie or link that proves it.
+Point pagewarden at a web page and it tells you what that page does before a visitor agrees to anything: which ad and analytics trackers load, which cookies they set, and whether the privacy policy is easy to find. Every finding comes with the network request, cookie or link that proves it.
 
-scantron is built as one engine with plug-in check modules. v0.1 ships the privacy and compliance module. Accessibility (WCAG) and AI-security modules are next on the [roadmap](#roadmap).
+pagewarden is built as one engine with plug-in check modules. v0.1 ships the privacy and compliance module. Accessibility (WCAG) and AI-security modules are next on the [roadmap](#roadmap).
 
-> scantron reports what a page did when it loaded. It does not give legal advice or decide whether a site is compliant.
+> pagewarden reports what a page did when it loaded. It does not give legal advice or decide whether a site is compliant.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/haybaler/scantron
-cd scantron
+git clone https://github.com/haybaler/pagewarden
+cd pagewarden
 npm install
 npx playwright install chromium
 npm run scan -- https://example.com
 ```
 
-The scan writes a folder called `scantron-report` with:
+The scan writes a folder called `pagewarden-report` with:
 
 | File | What it holds |
 | --- | --- |
@@ -28,11 +28,11 @@ The scan writes a folder called `scantron-report` with:
 ### Options
 
 ```
-scantron scan <url> [--out <dir>] [--fail-on high|medium|low] [--no-exa] [--allow-local]
+pagewarden scan <url> [--out <dir>] [--fail-on high|medium|low] [--no-exa] [--allow-local]
 ```
 
 - `--fail-on high` exits with code 1 when a high-severity finding is present, so you can fail a CI build on it.
-- `--allow-local` lets you scan your own dev server on `localhost`. Without it, scantron refuses local and private-network addresses.
+- `--allow-local` lets you scan your own dev server on `localhost`. Without it, pagewarden refuses local and private-network addresses.
 - Set `EXA_API_KEY` to add a one-sentence description of the site to the report, using [Exa](https://exa.ai). Everything else works without it.
 
 ## What v0.1 checks
@@ -54,8 +54,8 @@ The render step never clicks, scrolls or accepts a banner, so everything it reco
 ## Safety rules
 
 - **Passive checks** read only what any visitor's browser already receives, and can run on any public URL. Everything in v0.1 is passive.
-- **Active checks** (planned for v0.5) send test input, such as prompt-injection strings to a site's own chatbot. The engine refuses to run them until the user proves they own the domain with a DNS TXT record or a `/.well-known/scantron.txt` file.
-- scantron scans one page per run and identifies itself in its user agent.
+- **Active checks** (planned for v0.5) send test input, such as prompt-injection strings to a site's own chatbot. The engine refuses to run them until the user proves they own the domain with a DNS TXT record or a `/.well-known/pagewarden.txt` file.
+- pagewarden scans one page per run and identifies itself in its user agent.
 
 ## Roadmap
 

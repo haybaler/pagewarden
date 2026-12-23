@@ -32,7 +32,7 @@ export async function render(url: URL, options: RenderOptions = {}): Promise<Sna
   try {
     const context = await browser.newContext({
       viewport: { width: 1366, height: 900 },
-      userAgent: `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 scantron/${VERSION}`,
+      userAgent: `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 pagewarden/${VERSION}`,
     });
     const page = await context.newPage();
     const started = Date.now();
