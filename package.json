@@ -1,0 +1,42 @@
+{
+  "name": "scantron",
+  "version": "0.1.0",
+  "description": "Scan a web page for privacy, compliance, accessibility and AI-security problems, with evidence for every finding.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "scantron": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "scan": "tsx src/cli.ts scan",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "keywords": [
+    "privacy",
+    "gdpr",
+    "cookies",
+    "consent",
+    "compliance",
+    "accessibility",
+    "wcag",
+    "security",
+    "scanner",
+    "playwright"
+  ],
+  "dependencies": {
+    "playwright": "^1.66.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
