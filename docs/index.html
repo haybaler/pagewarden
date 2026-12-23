@@ -54,6 +54,26 @@
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .card.next { opacity: 0.75; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .site { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .site-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .host { font-family: var(--mono); font-size: 15px; }
+  .count { color: var(--muted); font-size: 14px; }
+  .chip.mid, .v.mid { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .vendors { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v { font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+  .v.high { color: var(--high); border-color: color-mix(in srgb, var(--high) 40%, transparent); }
+  .why { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  .road { max-width: 760px; margin: 0 auto; }
+  .step { display: grid; grid-template-columns: 120px 1fr; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .step.now { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .step + .step { margin-top: 12px; }
+  .ver { font-family: var(--mono); color: var(--accent); font-size: 14px; }
+  .ver span { display: block; color: var(--muted); font-family: inherit; font-size: 12px; margin-top: 4px; }
+  .step h3 { margin: 0 0 4px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .gate { margin: 12px 0 12px 20px; padding-left: 16px; border-left: 2px dashed var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) { .step { grid-template-columns: 1fr; gap: 6px; } }
 </style>
 </head>
 <body>
@@ -61,7 +81,8 @@
   <nav>
     <a class="brand" href="./">page<span>warden</span></a>
     <div class="links">
-      <a href="#sample">Sample report</a>
+      <a href="#sample">Sample scans</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#how">How it works</a>
       <a href="https://github.com/haybaler/pagewarden">GitHub</a>
     </div>
@@ -74,30 +95,41 @@
     <div class="install"><span class="p">$</span><span>npm run scan -- https://your-site.com</span></div>
     <div class="cta">
       <a class="btn primary" href="https://github.com/haybaler/pagewarden#quick-start">Get started</a>
-      <a class="btn" href="#sample">See a real report</a>
+      <a class="btn" href="#sample">See real scans</a>
     </div>
   </header>
 
   <section id="sample">
-    <h2>A real scan</h2>
-    <p class="sub">This is pagewarden's first scan of a live site, the author's own consulting homepage, run on Dec 23, 2026.</p>
-    <div class="report">
-      <div class="bar"><span>highgrowthdigital.com</span><span>report.md</span></div>
-      <div class="body">
-        <div class="summary">
-          <span class="chip high">1 high</span>
-          <span class="chip">0 medium</span>
-          <span class="chip">0 low</span>
-          <span class="chip ok">No trackers before consent</span>
-        </div>
-        <div class="finding">
-          <h3>No privacy policy link</h3>
-          <p>The page has no link to a privacy policy, yet it has a form that asks for an email address. Privacy laws such as GDPR and California's CalOPPA expect the policy to be easy to find.</p>
-          <p class="fix"><strong>Fix:</strong> add a visible link to your privacy policy in the footer of every page, and next to any form that collects personal data.</p>
+    <h2>Three B2B homepages, before anyone clicks</h2>
+    <p class="sub">Each site was loaded once in a fresh browser on Dec 23, 2026, with no clicks and no banner accepted. Here is what each one loaded on its own.</p>
+    <div class="sites">
+      <div class="site">
+        <div class="site-head"><span class="host">unifygtm.com</span><span class="count">10 findings</span></div>
+        <div class="summary"><span class="chip high">6 high</span><span class="chip mid">3 medium</span><span class="chip">1 low</span></div>
+        <div class="vendors">
+          <span class="v high">Meta Pixel</span><span class="v high">LinkedIn Insight Tag</span><span class="v high">X (Twitter) Pixel</span>
+          <span class="v high">Microsoft Advertising</span><span class="v high">Google Ads</span><span class="v high">Microsoft Clarity session replay</span>
+          <span class="v mid">HubSpot</span><span class="v mid">PostHog</span><span class="v mid">Google Analytics</span><span class="v">Google Tag Manager</span>
         </div>
       </div>
+      <div class="site">
+        <div class="site-head"><span class="host">clay.com</span><span class="count">5 findings</span></div>
+        <div class="summary"><span class="chip high">3 high</span><span class="chip mid">1 medium</span><span class="chip">1 low</span></div>
+        <div class="vendors">
+          <span class="v high">Meta Pixel</span><span class="v high">LinkedIn Insight Tag</span><span class="v high">Google Ads</span>
+          <span class="v mid">Google Analytics</span><span class="v">Google Tag Manager</span>
+        </div>
+      </div>
+      <div class="site">
+        <div class="site-head"><span class="host">sanity.io</span><span class="count">3 findings</span></div>
+        <div class="summary"><span class="chip">3 low</span></div>
+        <div class="vendors">
+          <span class="v">Google Tag Manager</span><span class="v">Google Analytics</span><span class="v">Google Ads</span>
+        </div>
+        <p class="why">Rated low because Google's requests carried Consent Mode's "denied" signal and set no cookies, which points to a deliberate cookieless setup.</p>
+      </div>
     </div>
-    <p class="note">pagewarden reports what a page did when it loaded. It is not legal advice.</p>
+    <p class="note">Severity follows EU-style opt-in rules. In most US states this kind of tracking is allowed with an opt-out, so the rules that apply depend on where a site's visitors are. pagewarden reports what a page did, not whether it was legal.</p>
   </section>
 
   <section id="how">
@@ -111,13 +143,29 @@
     </div>
   </section>
 
-  <section>
-    <h2>What it checks</h2>
-    <p class="sub">Privacy ships first. Each new module starts only when the last one is accurate on real sites.</p>
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <p class="sub">Five releases. Each one has to be accurate on a test set of real sites before the next module starts.</p>
+    <div class="road">
+      <div class="step now"><div class="ver">v0.1 <span>Shipped</span></div><div><h3>Privacy MVP</h3><p>Render one page; flag trackers that load before consent and missing privacy policy links. JSON and Markdown reports.</p></div></div>
+      <div class="gate">Gate: 20 real sites scanned, every finding checked by hand</div>
+      <div class="step"><div class="ver">v0.2</div><div><h3>Privacy depth</h3><p>Global Privacy Control test, consent banner detection, cookie inventory. Exa finds unlinked policies and names unknown trackers. GitHub Action for CI.</p></div></div>
+      <div class="gate">Gate: fewer than 1 in 10 findings wrong on the test set</div>
+      <div class="step"><div class="ver">v0.3</div><div><h3>Accessibility</h3><p>WCAG 2.2 rules through axe-core on the same snapshot, with a screenshot crop for each finding and links to the rules each finding touches.</p></div></div>
+      <div class="step"><div class="ver">v0.4</div><div><h3>AI security, passive</h3><p>AI API keys exposed in page code, AI chat widgets and their vendors, AI crawler rules. Reads only; sends no test input.</p></div></div>
+      <div class="gate">Gate: domain ownership verification built and reviewed</div>
+      <div class="step"><div class="ver">v0.5</div><div><h3>Active checks, verified owners only</h3><p>Owners prove their domain with a DNS TXT record or a .well-known file, then run prompt-injection probes against their own chatbot and forms.</p></div></div>
+    </div>
+  </section>
+
+  <section id="exa">
+    <h2>Built with Exa</h2>
+    <p class="sub">Exa gives each scan context about the site and the rules around it. A scan makes only a few calls, and pagewarden still runs without a key.</p>
     <div class="grid">
-      <div class="card"><div class="n">v0.1 · now</div><h3>Privacy and compliance</h3><p>Ad, analytics and session-replay trackers that load before consent. Missing privacy policy links.</p></div>
-      <div class="card next"><div class="n">v0.3 · next</div><h3>Accessibility</h3><p>WCAG 2.2 rules through axe-core, with a screenshot crop for each finding.</p></div>
-      <div class="card next"><div class="n">v0.4 · later</div><h3>AI security</h3><p>AI API keys exposed in page code, AI chat widgets and their vendors, AI crawler rules.</p></div>
+      <div class="card"><div class="n">v0.1 · now</div><h3>What the site is</h3><p>Exa reads the scanned page and says what the business does, so checks can weigh findings, such as an ad pixel on a clinic's site.</p></div>
+      <div class="card"><div class="n">v0.2</div><h3>Missing pages</h3><p>Search limited to the site's domain finds privacy policies and accessibility statements the page doesn't link.</p></div>
+      <div class="card"><div class="n">v0.2</div><h3>Unknown trackers</h3><p>Third-party domains that aren't on the list get looked up, so the tracker list grows from real scans.</p></div>
+      <div class="card"><div class="n">v0.3</div><h3>Rule sources</h3><p>Each finding links to a current source page for the rule it may touch, such as GDPR or a state privacy law.</p></div>
     </div>
   </section>
 </div>
