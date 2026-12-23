@@ -4,6 +4,8 @@ Point pagewarden at a web page and it tells you what that page does before a vis
 
 pagewarden is built as one engine with plug-in check modules. v0.1 ships the privacy and compliance module. Accessibility (WCAG) and AI-security modules are next on the [roadmap](#roadmap).
 
+**Website:** [haybaler.github.io/pagewarden](https://haybaler.github.io/pagewarden/), with real scans of three B2B homepages.
+
 > pagewarden reports what a page did when it loaded. It does not give legal advice or decide whether a site is compliant.
 
 ## Quick start
